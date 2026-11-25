@@ -1,0 +1,190 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="intro">
+      <p class="hello">{{ t('home.hello') }}</p>
+      <h1>{{ p().name }}</h1>
+      <p class="role">{{ p().role }}</p>
+      <p class="pitch">{{ p().pitch }}</p>
+      <div class="actions">
+        <a [routerLink]="i18n.link('/projects')" class="btn btn-primary">{{ t('home.ctaWork') }}</a>
+        <a [routerLink]="i18n.link('/blog')" class="btn">{{ t('home.ctaBlog') }}</a>
+        @if (p().links.resume) {
+          <a [href]="p().links.resume" class="btn">{{ t('home.resume') }}</a>
+        }
+      </div>
+      <p class="availability"><app-star /> {{ p().availability }} · {{ p().location }}</p>
+    </div>
+    <app-orbit-portrait [photo]="p().photo" initials="BM" [alt]="p().name" [note]="t('home.thatsMe')" />
+  </div>
+</section>
+
+<section class="figures" aria-label="Scale">
+  <div class="container">
+    <p class="kicker">{{ t('home.numbersKicker') }}</p>
+    <dl class="figure-grid">
+      @for (f of p().figures; track f.value) {
+        <div class="figure">
+          <dt>{{ f.value }}</dt>
+          <dd>{{ f.label }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="footnote">* {{ t('home.numbersNote') }}</p>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div>
+      <p class="kicker">{{ t('home.aboutKicker') }}</p>
+      <h2 class="section-title">{{ t('home.aboutHeading') }}</h2>
+      @for (paragraph of p().about; track $index) {
+        <p class="lead">{{ paragraph }}</p>
+      }
+    </div>
+    <aside class="notes">
+      <p class="notes-title">{{ t('home.notes') }}</p>
+      <dl>
+        <div><dt>{{ t('home.basedIn') }}</dt><dd>{{ p().location }}</dd></div>
+        <div><dt>{{ t('home.languages') }}</dt><dd>{{ p().languages.join(' · ') }}</dd></div>
+        <div><dt>{{ t('home.education') }}</dt><dd>{{ p().education }}</dd></div>
+        <div><dt>{{ t('home.lookingFor') }}</dt><dd>{{ p().availability }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="container">
+    <p class="kicker">{{ t('home.journeyKicker') }}</p>
+    <h2 class="section-title">{{ t('home.journeyHeading') }}</h2>
+    <app-constellation class="constellation" [items]="constellation()" [nextLabel]="t('home.next')"
+      [ariaLabel]="t('home.journeyAria')" />
+
+    <ol class="timeline">
+      @for (job of p().experience; track job.company) {
+        <li class="job">
+          <div class="job-meta">
+            <span class="period">{{ job.period }}</span>
+            <span class="muted">{{ job.location }}</span>
+          </div>
+          <div class="job-body">
+            <h3>{{ job.role }}</h3>
+            <p class="company">{{ job.company }}</p>
+            @if (job.context) {
+              <p class="muted context">{{ job.context }}</p>
+            }
+            <ul>
+              @for (highlight of job.highlights; track $index) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+            <p class="stack">{{ job.stack.join(' · ') }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{{ t('home.projectsKicker') }}</p>
+        <h2 class="section-title">{{ t('home.projectsHeading') }}</h2>
+      </div>
+      <a [routerLink]="i18n.link('/projects')" class="more">{{ t('home.allProjects') }}</a>
+    </div>
+    @if (topProjects().length) {
+      <div class="projects-grid">
+        @for (project of topProjects(); track project.id) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    } @else {
+      <p class="muted"><a [routerLink]="i18n.link('/architecture')">{{ t('home.projectsEmpty') }}</a></p>
+    }
+  </div>
+</section>
+
+<section class="section" id="toolbox">
+  <div class="container">
+    <p class="kicker">{{ t('home.toolboxKicker') }}</p>
+    <h2 class="section-title">{{ t('home.toolboxHeading') }}</h2>
+    <dl class="toolbox">
+      @for (group of p().skills; track group.name) {
+        <div class="tool-group">
+          <dt>{{ group.name }}</dt>
+          <dd>{{ group.items.join(' · ') }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="now">
+  <div class="container">
+    <div class="now card">
+      <div class="now-head">
+        <p class="kicker">{{ t('home.nowKicker') }}</p>
+        <span class="stamp">{{ t('home.nowUpdated') }} {{ p().now.updated }}</span>
+      </div>
+      <h2>{{ t('home.nowHeading') }}</h2>
+      <ul>
+        @for (item of p().now.items; track $index) {
+          <li><app-star /> <span>{{ item }}</span></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="writing">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{{ t('home.writingKicker') }}</p>
+        <h2 class="section-title">{{ t('home.writingHeading') }}</h2>
+      </div>
+      <a [routerLink]="i18n.link('/blog')" class="more">{{ t('home.allArticles') }}</a>
+    </div>
+    @if (latest().length) {
+      <ul class="journal">
+        @for (article of latest(); track article.id) {
+          <li>
+            <a [routerLink]="[i18n.link('/blog'), article.slug]">
+              <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date: 'mediumDate' : undefined : i18n.locale() }}</time>
+              <span class="entry-title">{{ article.title }}</span>
+              <span class="entry-meta">{{ article.readingTimeMinutes }} {{ t('common.minRead') }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">{{ t('home.writingEmpty') }}</p>
+    }
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <p class="kicker">{{ t('home.contactKicker') }}</p>
+        <h2>{{ t('home.contactHeading') }}</h2>
+        <p class="muted">{{ t('home.contactBody') }}</p>
+        <div class="actions">
+          <a [href]="p().links.linkedin" class="btn btn-primary">{{ t('home.contactLinkedIn') }}</a>
+          @if (p().links.email) {
+            <a [href]="'mailto:' + p().links.email" class="btn">{{ t('home.email') }}</a>
+          }
+          @if (p().links.github) {
+            <a [href]="p().links.github" class="btn">GitHub</a>
+          }
+        </div>
+      </div>
+      <p class="signature" aria-hidden="true">— {{ p().firstName }}</p>
+    </div>
+  </div>
+</section>

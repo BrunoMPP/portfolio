@@ -1,0 +1,452 @@
+/* ---------- Hero ---------- */
+.hero {
+  padding: 72px 0 48px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hello {
+  font-family: var(--font-hand);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 6.5vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 4px 0 16px;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.pitch {
+  font-size: 1.15rem;
+  max-width: 58ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Figures (Swiss-style numbers) ---------- */
+.figures {
+  padding: 24px 0 8px;
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 8px 0 0;
+  border-top: 1.5px solid var(--text);
+}
+
+.figure {
+  padding: 18px 18px 18px 0;
+
+  & + .figure {
+    padding-left: 18px;
+    border-left: 1px solid var(--border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  dd {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+.footnote {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.lead {
+  font-size: 1.06rem;
+}
+
+.notes {
+  position: relative;
+  padding: 26px 24px 20px;
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  transform: rotate(0.8deg);
+
+  // A strip of tape holding the note.
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 86px;
+    height: 22px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 500;
+  }
+}
+
+.notes-title {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+/* ---------- Journey ---------- */
+.constellation {
+  margin: 8px 0 24px;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1.5px dashed var(--border);
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0 22px 28px;
+
+  // A star on the meridian line.
+  &::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    background: var(--star);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+
+  ul {
+    margin: 0 0 10px;
+    padding-left: 1.15em;
+  }
+
+  li + li {
+    margin-top: 4px;
+  }
+}
+
+.job-meta {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-size: 0.86rem;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.company {
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.context {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.stack {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Projects ---------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.more {
+  font-weight: 500;
+  text-decoration: none;
+  margin-bottom: 30px;
+  white-space: nowrap;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+
+/* ---------- Toolbox ---------- */
+.toolbox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0 32px;
+  margin: 0;
+}
+
+.tool-group {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+}
+
+/* ---------- Now ---------- */
+.now {
+  max-width: 760px;
+  padding: 30px;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--accent);
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 1.05rem;
+  }
+}
+
+.now-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+/* ---------- Writing (journal index) ---------- */
+.journal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    border-top: 1px solid var(--border);
+
+    &:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: baseline;
+    padding: 16px 0;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover .entry-title {
+      color: var(--accent);
+    }
+  }
+
+  time,
+  .entry-meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .entry-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+  padding-top: 32px;
+  border-top: 1.5px solid var(--text);
+
+  h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  }
+}
+
+.signature {
+  font-family: var(--font-hand);
+  font-size: 3.2rem;
+  font-weight: 600;
+  color: var(--accent);
+  transform: rotate(-5deg);
+  margin: 0 12px 0 0;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  app-orbit-portrait {
+    max-width: 300px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .figure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figure:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .figure:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .constellation {
+    display: none;
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-left: 22px;
+  }
+
+  .journal a {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .more {
+    margin-bottom: 18px;
+  }
+}

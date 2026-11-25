@@ -1,0 +1,119 @@
+<div class="head">
+  <div>
+    <h1>Jobs</h1>
+    <p class="muted sub">
+      Public job boards scored against your profile — .NET, Angular, seniority and where you can work from.
+      @if (settings()?.lastRefreshAt; as last) { Last refresh {{ last | date: 'MMM d, HH:mm' }}. }
+    </p>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="refresh()" [disabled]="refreshing()">
+    {{ refreshing() ? 'Searching job boards…' : 'Refresh now' }}
+  </button>
+</div>
+
+@if (error()) {
+  <div class="alert alert-error">{{ error() }}</div>
+}
+@if (summary(); as s) {
+  <div class="alert alert-success">
+    {{ s.new }} new, {{ s.updated }} updated from {{ s.feeds.length }} feeds.
+    @if (failedFeeds().length) {
+      <details class="failed">
+        <summary>{{ failedFeeds().length }} feed(s) failed</summary>
+        <ul>
+          @for (f of failedFeeds(); track f.feed) { <li><code>{{ f.feed }}</code>: {{ f.error }}</li> }
+        </ul>
+      </details>
+    }
+  </div>
+}
+
+<nav class="pipeline" aria-label="Filter by status">
+  <button type="button" [class.active]="status === ''" (click)="filterByStatus('')">Active</button>
+  @for (s of statuses; track s) {
+    <button type="button" [class.active]="status === s" (click)="filterByStatus(s)">
+      {{ s }} <span class="count">{{ stats()[s] ?? 0 }}</span>
+    </button>
+  }
+</nav>
+
+<div class="filters">
+  <input class="input" type="search" placeholder="Search title, company or location" [(ngModel)]="search" (keyup.enter)="load()" />
+  <label class="score-filter">
+    Min score <strong>{{ minScore }}</strong>
+    <input type="range" min="0" max="100" step="5" [(ngModel)]="minScore" (change)="load()" />
+  </label>
+  <button class="btn btn-sm" type="button" (click)="load()">Apply</button>
+</div>
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else if (!jobs().length) {
+  <div class="card empty">
+    <h2>No jobs here yet</h2>
+    <p class="muted">Refresh to search the job boards, or lower the minimum score in the settings below.</p>
+  </div>
+} @else {
+  <ul class="list">
+    @for (job of jobs(); track job.id) {
+      <li class="card job">
+        <div class="score" [class]="'score ' + scoreClass(job.score)" [title]="'Fit score ' + job.score + '/100'">{{ job.score }}</div>
+        <div class="body">
+          <a class="title" [href]="job.url" target="_blank" rel="noopener">{{ job.title }}</a>
+          <div class="meta muted">
+            <strong>{{ job.company }}</strong>
+            @if (job.location) { · {{ job.location }} }
+            @if (job.postedAt) { · {{ job.postedAt | date: 'MMM d' }} }
+            @if (job.salary) { · {{ job.salary }} }
+            · via <a [href]="source(job).url" target="_blank" rel="noopener">{{ source(job).name }}</a>
+          </div>
+          <div class="chips">
+            @for (k of job.matchedKeywords; track k) { <span class="chip">{{ k }}</span> }
+          </div>
+          <ul class="reasons">
+            @for (r of job.reasons; track $index) { <li>{{ r }}</li> }
+          </ul>
+          @if (expanded().has(job.id)) {
+            <p class="description">{{ job.description }}</p>
+          }
+          <div class="actions">
+            <select class="select" [ngModel]="job.status" (ngModelChange)="setStatus(job, $event)" aria-label="Status">
+              @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+            </select>
+            <button class="btn btn-sm" type="button" (click)="toggle(job)">{{ expanded().has(job.id) ? 'Hide details' : 'Details' }}</button>
+            <a class="btn btn-sm" [href]="job.url" target="_blank" rel="noopener">Open posting ↗</a>
+          </div>
+          <textarea class="textarea notes" rows="1" placeholder="Notes: who you talked to, next step…"
+            [ngModel]="job.notes ?? ''" (blur)="saveNotes(job, $any($event.target).value)"></textarea>
+        </div>
+      </li>
+    }
+  </ul>
+}
+
+<details class="card settings">
+  <summary>Search settings</summary>
+  <p class="muted">Separate items with commas (companies: one per line). Keywords are matched without accents and case.</p>
+  <div class="grid">
+    <label class="field"><span>Main technologies (at least one must appear)</span>
+      <textarea class="textarea" rows="2" [(ngModel)]="draft.primary"></textarea></label>
+    <label class="field"><span>Bonus keywords</span>
+      <textarea class="textarea" rows="2" [(ngModel)]="draft.bonus"></textarea></label>
+    <label class="field"><span>Exclude when in the title</span>
+      <textarea class="textarea" rows="2" [(ngModel)]="draft.exclude"></textarea></label>
+    <label class="field"><span>Locations you can work from</span>
+      <textarea class="textarea" rows="2" [(ngModel)]="draft.locations"></textarea></label>
+    <label class="field wide"><span>Company career boards (greenhouse:token, lever:company, ashby:org)</span>
+      <textarea class="textarea mono" rows="5" [(ngModel)]="draft.companies"></textarea></label>
+  </div>
+  <div class="row">
+    <div class="sources">
+      @for (s of allSources; track s) {
+        <label class="check"><input type="checkbox" [checked]="draft.sources.has(s)" (change)="toggleSource(s, $any($event.target).checked)" /> {{ s }}</label>
+      }
+    </div>
+    <label class="score-filter">Store jobs scoring at least <strong>{{ draft.minScore }}</strong>
+      <input type="range" min="0" max="100" step="5" [(ngModel)]="draft.minScore" /></label>
+    <button class="btn btn-primary btn-sm" type="button" (click)="saveSettings()">Save settings</button>
+  </div>
+</details>

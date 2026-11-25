@@ -1,0 +1,174 @@
+<section class="section">
+  <div class="container narrow">
+    <p class="kicker">{{ c().kicker }}</p>
+    <h1>{{ c().title }}</h1>
+    <p class="lead">{{ c().lead }}</p>
+    @if (i18n.profile().links.github) {
+      <a class="btn btn-sm" [href]="i18n.profile().links.github">{{ c().source }}</a>
+    }
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container narrow">
+    <h2>{{ c().bigPictureTitle }}</h2>
+    <p>{{ c().bigPictureText }}</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 380" role="img" [attr.aria-label]="c().bigPictureTitle + '. ' + c().bigPictureText">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+          </marker>
+        </defs>
+
+        <text x="20" y="38" class="lane">{{ c().d.public }}</text>
+        <text x="20" y="158" class="lane">{{ c().d.private }}</text>
+
+        <g filter="url(#sketchy)">
+          <rect x="20" y="50" width="150" height="54" rx="6" class="box" />
+          <rect x="210" y="50" width="150" height="54" rx="6" class="box accent" />
+          <rect x="400" y="50" width="150" height="54" rx="6" class="box" />
+          <rect x="20" y="170" width="150" height="54" rx="6" class="box" />
+          <rect x="210" y="170" width="150" height="54" rx="6" class="box accent" />
+          <rect x="400" y="170" width="150" height="54" rx="6" class="box" />
+          <rect x="210" y="290" width="150" height="54" rx="6" class="box" />
+          <rect x="400" y="290" width="150" height="54" rx="6" class="box" />
+          <rect x="590" y="290" width="150" height="54" rx="6" class="box" />
+
+          <path d="M170,77 H206" class="arrow" />
+          <path d="M400,77 H364" class="arrow" />
+          <path d="M170,197 H206" class="arrow" />
+          <path d="M360,197 H396" class="arrow" />
+          <path d="M285,224 V286" class="arrow" />
+          <path d="M360,317 H396" class="arrow" />
+          <path d="M285,344 V364 H665 V348" class="arrow" />
+          <path d="M665,290 V77 H554" class="arrow" />
+          <path d="M475,104 V137 H300 V166" class="arrow dashed" />
+        </g>
+
+        <text x="95" y="73" class="t">{{ c().d.visitors }}</text><text x="95" y="91" class="s">{{ c().d.visitorsSub }}</text>
+        <text x="285" y="73" class="t">Cloudflare Pages</text><text x="285" y="91" class="s">{{ c().d.cdnSub }}</text>
+        <text x="475" y="73" class="t">{{ c().d.build }}</text><text x="475" y="91" class="s">{{ c().d.buildSub }}</text>
+        <text x="95" y="193" class="t">{{ c().d.admin }}</text><text x="95" y="211" class="s">{{ c().d.adminSub }}</text>
+        <text x="285" y="193" class="t">{{ c().d.api }}</text><text x="285" y="211" class="s">{{ c().d.apiSub }}</text>
+        <text x="475" y="193" class="t">{{ c().d.db }}</text><text x="475" y="211" class="s">{{ c().d.dbSub }}</text>
+        <text x="285" y="313" class="t">{{ c().d.worker }}</text><text x="285" y="331" class="s">{{ c().d.workerSub }}</text>
+        <text x="475" y="313" class="t">{{ c().d.cross }}</text><text x="475" y="331" class="s">{{ c().d.crossSub }}</text>
+        <text x="665" y="313" class="t">{{ c().d.hook }}</text><text x="665" y="331" class="s">{{ c().d.hookSub }}</text>
+
+        <text x="382" y="69" class="label">{{ c().d.deploy }}</text>
+        <text x="188" y="189" class="label">JWT</text>
+        <text x="293" y="260" class="label start">{{ c().d.jobs }}</text>
+        <text x="390" y="131" class="label">GET /api/*/export</text>
+
+        <g class="note" aria-hidden="true">
+          <text x="62" y="20" class="hand-note">{{ c().d.youAreHere }}</text>
+          <path d="M120 24 C 128 32, 124 40, 112 46" class="note-arrow" marker-end="url(#arrow)" />
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container narrow">
+    <h2>{{ c().publishingTitle }}</h2>
+    <p>{{ c().publishingText }}</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 230" role="img" [attr.aria-label]="c().publishingTitle + '. ' + c().publishingText">
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+          </marker>
+        </defs>
+
+        <g filter="url(#sketchy)">
+          <rect x="20" y="88" width="170" height="54" rx="6" class="box" />
+          <rect x="290" y="88" width="150" height="54" rx="6" class="box accent" />
+          <rect x="570" y="28" width="170" height="54" rx="6" class="box ok" />
+          <rect x="570" y="148" width="170" height="54" rx="6" class="box bad" />
+
+          <path d="M190,115 H286" class="arrow2" />
+          <path d="M440,104 C500,104 510,55 566,55" class="arrow2" />
+          <path d="M440,126 C500,126 510,175 566,175" class="arrow2" />
+          <path d="M335,88 C320,34 410,34 395,84" class="arrow2" />
+          <path d="M570,194 C450,219 380,194 370,146" class="arrow2 dashed" />
+        </g>
+
+        <text x="105" y="111" class="t">{{ c().d.saved }}</text><text x="105" y="129" class="s">{{ c().d.savedSub }}</text>
+        <text x="365" y="111" class="t">{{ c().d.pending }}</text><text x="365" y="129" class="s">{{ c().d.pendingSub }}</text>
+        <text x="655" y="51" class="t">{{ c().d.completed }}</text><text x="655" y="69" class="s">{{ c().d.completedSub }}</text>
+        <text x="655" y="171" class="t">{{ c().d.failed }}</text><text x="655" y="189" class="s">{{ c().d.failedSub }}</text>
+
+        <text x="496" y="66" class="label">{{ c().d.success }}</text>
+        <text x="482" y="170" class="label">{{ c().d.permanent }}</text>
+        <text x="365" y="22" class="label">{{ c().d.transient }}</text>
+        <text x="450" y="226" class="label">{{ c().d.retryNow }}</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container narrow">
+    <h2>{{ c().decisionsTitle }}</h2>
+    <div class="decisions">
+      @for (d of c().decisions; track d.title; let i = $index) {
+        <article class="decision">
+          <h3><span class="num">{{ i + 1 }}</span>{{ d.title }}</h3>
+          <dl>
+            <dt>{{ c().labels.context }}</dt><dd>{{ d.context }}</dd>
+            <dt>{{ c().labels.decision }}</dt><dd>{{ d.decision }}</dd>
+            <dt>{{ c().labels.tradeOff }}</dt><dd>{{ d.tradeOff }}</dd>
+          </dl>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container narrow">
+    <h2>{{ c().qualityTitle }}</h2>
+    <ul class="checks">
+      @for (q of c().quality; track q.strong) {
+        <li><strong>{{ q.strong }}</strong>: {{ q.text }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container narrow">
+    <h2>{{ c().stackTitle }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>@for (h of c().stackHeaders; track h) { <th>{{ h }}</th> }</tr></thead>
+        <tbody>
+          @for (row of c().stack; track row[0]) {
+            <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tight last">
+  <div class="container narrow">
+    <h2>{{ c().costTitle }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>@for (h of c().costHeaders; track h) { <th>{{ h }}</th> }</tr></thead>
+        <tbody>
+          @for (row of c().cost; track row[0]) {
+            <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">{{ c().blogNote }} <a [routerLink]="i18n.link('/blog')">{{ c().blogLink }}</a>.</p>
+  </div>
+</section>

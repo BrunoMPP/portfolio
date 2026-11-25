@@ -1,0 +1,40 @@
+# Render Blueprint for the API (free web service, Docker).
+# Secrets marked `sync: false` are asked for in the Render dashboard when the blueprint is first applied.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    plan: free
+    rootDir: api                 # dockerfilePath and the build context are relative to this folder
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"            # the container listens on 8080 (ASPNETCORE_HTTP_PORTS in the Dockerfile)
+      - key: Database__Provider
+        value: Postgres
+      - key: ConnectionStrings__Portfolio
+        sync: false # paste Neon's connection string as is (postgresql://... works)
+      - key: Site__PublicUrl
+        sync: false # https://yourname.pages.dev (or your custom domain later)
+      - key: Site__AllowedOrigins__0
+        sync: false # same value as Site__PublicUrl
+      - key: Site__DeployHookUrl
+        sync: false # Cloudflare Pages deploy hook URL (can be added after the site exists)
+      - key: Auth__AdminEmail
+        sync: false
+      - key: Auth__AdminPasswordHash
+        sync: false # dotnet run --project api/src/Portfolio.Api -- hash-password "..."
+      - key: Auth__JwtSigningKey
+        generateValue: true
+      - key: Syndication__DevToApiKey
+        sync: false # https://dev.to/settings/extensions (optional)
+      - key: Syndication__MediumIntegrationToken
+        sync: false # optional, only if you already have a legacy token
+      - key: LinkedIn__ClientId
+        sync: false # LinkedIn developer app (optional: manual sharing works without it)
+      - key: LinkedIn__ClientSecret
+        sync: false
+      - key: LinkedIn__RedirectUri
+        sync: false # https://<service>.onrender.com/api/linkedin/callback

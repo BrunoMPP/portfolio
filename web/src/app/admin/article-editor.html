@@ -1,0 +1,158 @@
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <form [formGroup]="form" (keydown)="onKeydown($event)" (ngSubmit)="save(article()?.status ?? 'Draft')">
+    <div class="head">
+      <div>
+        <a routerLink="/admin" class="back">← Articles</a>
+        <h1>
+          {{ article() ? 'Edit article' : 'New article' }}
+          @if (article(); as a) {
+            <span class="status" [class.published]="isPublished()">{{ a.status }}</span>
+          }
+        </h1>
+      </div>
+      <div class="head-actions">
+        @if (article()) {
+          <button class="btn btn-danger" type="button" (click)="remove()">Delete</button>
+        }
+        @if (isPublished()) {
+          <button class="btn" type="button" (click)="save('Draft')" [disabled]="!!saving()">
+            {{ saving() === 'Draft' ? 'Saving…' : 'Unpublish' }}
+          </button>
+        } @else {
+          <button class="btn" type="button" (click)="save('Draft')" [disabled]="!!saving()">
+            {{ saving() === 'Draft' ? 'Saving…' : 'Save draft' }}
+          </button>
+        }
+        <button class="btn btn-primary" type="button" (click)="save('Published')" [disabled]="!!saving()">
+          {{ saving() === 'Published' ? 'Publishing…' : isPublished() ? 'Update' : 'Publish' }}
+        </button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-error" role="alert">{{ error() }}</div>
+    }
+    @if (notice()) {
+      <div class="alert alert-success" role="status">{{ notice() }}</div>
+    }
+
+    <div class="layout">
+      <div class="main">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" class="input title-input" formControlName="title" placeholder="Implementing the Outbox pattern in .NET" />
+          @if (fieldError('title'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+
+        <div class="field">
+          <label for="summary">Summary <span class="hint">· {{ summaryLength() }}/500 — used as SEO description and on dev.to</span></label>
+          <textarea id="summary" class="textarea" rows="2" formControlName="summary"
+            placeholder="One or two sentences that make a recruiter want to read it."></textarea>
+          @if (fieldError('summary'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+
+        <div class="field">
+          <label>Content <span class="hint">· Ctrl/⌘+S saves</span></label>
+          <app-markdown-editor [control]="form.controls.contentMarkdown"
+            placeholder="Write in Markdown. Code blocks with a language (```csharp) get syntax highlighting." />
+          @if (fieldError('contentMarkdown'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="card panel">
+          <h2>Details</h2>
+          <div class="field">
+            <label for="slug">URL slug</label>
+            <input id="slug" class="input mono" formControlName="slug" placeholder="generated from the title" />
+            <span class="hint">/blog/{{ form.controls.slug.value || '…' }}</span>
+            @if (fieldError('slug'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="tags">Tags</label>
+            <input id="tags" class="input" formControlName="tags" placeholder="dotnet, architecture, csharp" />
+            <span class="hint">Comma separated. dev.to uses the first 4.</span>
+            @if (fieldError('tags'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="cover">Cover image URL</label>
+            <input id="cover" class="input" formControlName="coverImageUrl" placeholder="https://…" />
+            <span class="hint">Shown in LinkedIn/X previews. 1000×420 works well on dev.to.</span>
+            @if (fieldError('coverImageUrl'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+        </section>
+
+        <section class="card panel">
+          <h2>Cross-posting</h2>
+          @for (channel of channels(); track channel.name) {
+            <div class="channel">
+              <label class="check">
+                <input type="checkbox" [checked]="selected().has(channel.name)"
+                  (change)="toggleChannel(channel.name, $any($event.target).checked)" />
+                <span>{{ channel.displayName }}</span>
+                @if (!channel.isConfigured) {
+                  <span class="tag">{{ channel.name === 'medium' ? 'manual import' : channel.name === 'linkedin' ? 'manual share' : 'not configured' }}</span>
+                }
+              </label>
+
+              @if (channel.name === 'linkedin' && selected().has('linkedin')) {
+                <div class="field linkedin-post">
+                  <label for="linkedin-text">Post text</label>
+                  <textarea id="linkedin-text" class="textarea" rows="6" formControlName="linkedInText"
+                    [placeholder]="linkedInDefault()"></textarea>
+                  <span class="hint">Empty = summary + link + hashtags from your tags. {{ linkedInLength() }}/3000</span>
+                  <div class="channel-actions">
+                    <button class="btn btn-sm" type="button" (click)="useDefaultLinkedInText()">Use default text</button>
+                    @if (isPublished()) {
+                      <button class="btn btn-sm" type="button" (click)="shareOnLinkedIn()">Copy post & open LinkedIn</button>
+                    }
+                  </div>
+                  @if (fieldError('linkedInText'); as e) { <span class="error">{{ e }}</span> }
+                </div>
+              }
+
+              @if (syndicationFor(channel.name); as s) {
+                <div class="channel-status">
+                  <app-syndication-badge [syndication]="s" />
+                  @if (s.externalUrl) {
+                    <a [href]="s.externalUrl" target="_blank" rel="noopener">Open ↗</a>
+                  }
+                  @if (s.lastSyncedAt) {
+                    <span class="muted small">{{ s.lastSyncedAt | date: 'MMM d, HH:mm' }}</span>
+                  }
+                </div>
+                @if (s.message) {
+                  <p class="message">{{ s.message }}</p>
+                }
+                <div class="channel-actions">
+                  @if (s.status === 'Failed' && channel.isConfigured) {
+                    <button class="btn btn-sm" type="button" (click)="retry(channel.name)">Retry now</button>
+                  }
+                  @if (channel.name === 'medium' && !channel.isConfigured && isPublished()) {
+                    <button class="btn btn-sm" type="button" (click)="importToMedium(channel)">Copy URL & open Medium import</button>
+                  }
+                </div>
+              }
+            </div>
+          }
+          <p class="hint muted">Copies point back here with a canonical link, so search engines credit your site.
+            <a routerLink="/admin/settings">Connect accounts</a></p>
+        </section>
+
+        @if (article(); as a) {
+          <section class="card panel">
+            <h2>Info</h2>
+            <dl class="info">
+              <dt>Canonical URL</dt><dd><a [href]="a.canonicalUrl" target="_blank" rel="noopener">{{ a.canonicalUrl }}</a></dd>
+              <dt>Created</dt><dd>{{ a.createdAt | date: 'MMM d, y, HH:mm' }}</dd>
+              @if (a.publishedAt) { <dt>Published</dt><dd>{{ a.publishedAt | date: 'MMM d, y, HH:mm' }}</dd> }
+              <dt>Reading time</dt><dd>{{ a.readingTimeMinutes }} min</dd>
+            </dl>
+          </section>
+        }
+      </aside>
+    </div>
+  </form>
+}

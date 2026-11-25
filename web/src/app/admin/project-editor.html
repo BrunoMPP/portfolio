@@ -1,0 +1,115 @@
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <form [formGroup]="form" (keydown)="onKeydown($event)" (ngSubmit)="save(project()?.status ?? 'Draft')">
+    <div class="head">
+      <div>
+        <a routerLink="/admin/projects" class="back">← Projects</a>
+        <h1>
+          {{ project() ? 'Edit project' : 'New project' }}
+          @if (project(); as p) {
+            <span class="status" [class.published]="isPublished()">{{ p.status }}</span>
+          }
+        </h1>
+      </div>
+      <div class="head-actions">
+        @if (project()) {
+          <button class="btn btn-danger" type="button" (click)="remove()">Delete</button>
+        }
+        <button class="btn" type="button" (click)="save('Draft')" [disabled]="!!saving()">
+          {{ saving() === 'Draft' ? 'Saving…' : isPublished() ? 'Unpublish' : 'Save draft' }}
+        </button>
+        <button class="btn btn-primary" type="button" (click)="save('Published')" [disabled]="!!saving()">
+          {{ saving() === 'Published' ? 'Publishing…' : isPublished() ? 'Update' : 'Publish' }}
+        </button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-error" role="alert">{{ error() }}</div>
+    }
+    @if (notice()) {
+      <div class="alert alert-success" role="status">{{ notice() }}</div>
+    }
+
+    <div class="layout">
+      <div class="main">
+        <div class="field">
+          <label for="title">Project name</label>
+          <input id="title" class="input title-input" formControlName="title" placeholder="Payments Ledger API" />
+          @if (fieldError('title'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+
+        <div class="field">
+          <label for="summary">One-line pitch</label>
+          <textarea id="summary" class="textarea" rows="2" formControlName="summary"
+            placeholder="Double-entry ledger with idempotent transfers, built to never lose a cent."></textarea>
+          @if (fieldError('summary'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+
+        <div class="field">
+          <label for="highlights">Highlights <span class="hint">· one per line, up to 5 — shown on the card</span></label>
+          <textarea id="highlights" class="textarea" rows="4" formControlName="highlights"
+            placeholder="Idempotency keys on every write&#10;Outbox + RabbitMQ for reliable events&#10;p95 under 50 ms at 1k req/s"></textarea>
+          @if (fieldError('highlights'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+
+        <div class="field">
+          <label>Case study <span class="hint">· problem, architecture, decisions, results</span></label>
+          <app-markdown-editor [control]="form.controls.contentMarkdown" label="Case study (Markdown)" />
+          @if (fieldError('contentMarkdown'); as e) { <span class="error">{{ e }}</span> }
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="card panel">
+          <h2>Details</h2>
+          <div class="field">
+            <label for="role">Your role</label>
+            <input id="role" class="input" formControlName="role" placeholder="Solo — architecture, backend, CI/CD" />
+          </div>
+          <div class="field">
+            <label for="tech">Tech stack</label>
+            <input id="tech" class="input" formControlName="techStack" placeholder=".NET 10, SQL Server, RabbitMQ, Angular" />
+            <span class="hint">Comma separated. Visitors can filter projects by technology.</span>
+            @if (fieldError('techStack'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="repo">Repository URL</label>
+            <input id="repo" class="input" formControlName="repoUrl" placeholder="https://github.com/…" />
+            @if (fieldError('repoUrl'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="live">Live demo URL</label>
+            <input id="live" class="input" formControlName="liveUrl" placeholder="https://…" />
+            @if (fieldError('liveUrl'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="cover">Cover image URL</label>
+            <input id="cover" class="input" formControlName="coverImageUrl" placeholder="https://… (16:9 screenshot or diagram)" />
+            @if (fieldError('coverImageUrl'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+        </section>
+
+        <section class="card panel">
+          <h2>Placement</h2>
+          <label class="check">
+            <input type="checkbox" formControlName="featured" />
+            <span>Featured on the home page</span>
+          </label>
+          <div class="field" style="margin-top: 14px">
+            <label for="order">Order</label>
+            <input id="order" class="input" type="number" formControlName="sortOrder" />
+            <span class="hint">Lower numbers come first.</span>
+          </div>
+          <div class="field">
+            <label for="slug">URL slug</label>
+            <input id="slug" class="input mono" formControlName="slug" placeholder="generated from the name" />
+            <span class="hint">/projects/{{ form.controls.slug.value || '…' }}</span>
+            @if (fieldError('slug'); as e) { <span class="error">{{ e }}</span> }
+          </div>
+        </section>
+      </aside>
+    </div>
+  </form>
+}
