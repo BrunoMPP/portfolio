@@ -132,7 +132,7 @@ Create a project at [neon.com](https://neon.com) and copy the connection details
    - `ConnectionStrings__Portfolio` – from Neon
    - `Site__PublicUrl` and `Site__AllowedOrigins__0` – your site URL, e.g. `https://yourname.dev`
    - `Auth__AdminEmail` and `Auth__AdminPasswordHash` – generate the hash with
-     `dotnet run --project api/src/Portfolio.Api -- hash-password "a-long-password"`
+     `dotnet run --project api/src/Portfolio.Api -- hash-password`
    - `Syndication__DevToApiKey` – from [dev.to/settings/extensions](https://dev.to/settings/extensions)
    - `Site__DeployHookUrl` – added in step 3
 4. Migrations run automatically on startup. Check `https://<service>.onrender.com/health`.

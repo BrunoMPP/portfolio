@@ -10,9 +10,17 @@ using Portfolio.Api.Projects;
 using Portfolio.Api.Syndication;
 using Portfolio.Api.Syndication.LinkedIn;
 
-// Helper to generate the admin password hash: dotnet run -- hash-password "my-password"
-if (args is ["hash-password", var password])
+// Admin password hash for Auth__AdminPasswordHash:
+//   dotnet run --project src/Portfolio.Api -- hash-password    (asks for the password without echoing it)
+if (args is ["hash-password", ..])
 {
+    var password = args.Length > 1 ? args[1] : PasswordPrompt.ReadTwice();
+    if (password is null)
+    {
+        return;
+    }
+    Console.WriteLine();
+    Console.WriteLine("Auth__AdminPasswordHash:");
     Console.WriteLine(AdminPasswordHasher.Hash(password));
     return;
 }
