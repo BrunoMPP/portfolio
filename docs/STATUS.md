@@ -17,6 +17,11 @@ Last updated: 2026-12-03. No secrets in this file: they live only in the Render 
 - Ruleset `main` (default branch): pull request required, status checks `API (.NET)` and `Web (Angular)` required,
   force pushes and deletion blocked, no bypass.
 - 2026-12-03: history rewritten once so every commit uses the GitHub noreply e-mail instead of a personal one.
+- 2026-12-03: the 21 Dependabot alerts (all dev-only, transitive, in `web/package-lock.json`) fixed: Angular tooling
+  21.2.31 brings `cross-spawn` 7.1.2; `overrides` in `web/package.json`, scoped to `@angular/cli`, force `tar` ^8.0.2,
+  `minimatch` ^11.0.8 and `glob` ^14.0.6 because `pacote` 21 pins the vulnerable majors. Angular CLI only calls
+  `pacote.manifest`/`packument`, which work; `pacote.extract` breaks with `tar` 8 but nothing calls it.
+  Drop the overrides once an Angular CLI release ships patched versions (`npm audit` with them removed).
 
 ## Cloudflare Pages settings
 
