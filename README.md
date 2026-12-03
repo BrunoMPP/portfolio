@@ -110,7 +110,7 @@ Public pages read the generated JSON in `public/data`, exactly like production. 
 admin, run `npm run content:pull` again to see the change on the public pages.
 
 ```bash
-cd api && dotnet test          # 31 tests
+cd api && dotnet test          # 63 tests
 cd web && npm test             # Vitest
 ```
 
@@ -121,9 +121,9 @@ cd web && npm test             # Vitest
 Total cost: **$0/month**, plus a custom domain (~US$10–15/year, optional but recommended).
 
 ### 1. Database — Neon (free Postgres)
-Create a project at [neon.com](https://neon.com) and copy the connection details in the **.NET/Npgsql** format:
-`Host=ep-xxx.aws.neon.tech;Database=neondb;Username=...;Password=...;SSL Mode=Require`
-(Npgsql does not accept the `postgres://` URI format.)
+Create a project at [neon.com](https://neon.com) (pick the region closest to the API, e.g. AWS US West 2 for Render Oregon)
+and copy the connection string with **connection pooling off**. Both the `postgresql://...` URI and the
+`Host=...;Database=...` format work: the API converts the URI for Npgsql.
 
 ### 2. API — Render (free Docker web service)
 1. Push this repository to GitHub.
