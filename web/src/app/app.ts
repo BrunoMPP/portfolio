@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Location } from '@angular/common';
+import { Location, ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { I18n } from './core/i18n';
@@ -85,4 +85,10 @@ export class App {
 
   protected readonly isAdmin = computed(() => this.url().startsWith('/admin'));
   protected readonly alternateUrl = computed(() => this.i18n.alternateUrl(this.url() || '/'));
+
+  constructor() {
+    // The router scrolls to #anchors with window.scrollTo, which ignores CSS scroll-padding-top:
+    // leave the same room for the sticky header (see styles.scss).
+    inject(ViewportScroller).setOffset([0, 84]);
+  }
 }

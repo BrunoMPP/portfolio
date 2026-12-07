@@ -6,10 +6,11 @@ import { I18n } from '../../core/i18n';
 import { Seo } from '../../core/seo';
 import { ProjectCard } from '../projects/project-card';
 import { Constellation, OrbitPortrait, Star } from '../shared/decor';
+import { Domains } from './domains';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DatePipe, ProjectCard, OrbitPortrait, Constellation, Star],
+  imports: [RouterLink, DatePipe, ProjectCard, OrbitPortrait, Constellation, Star, Domains],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
