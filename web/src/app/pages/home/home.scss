@@ -56,7 +56,12 @@ h1 {
   color: var(--muted);
 }
 
-/* ---------- Figures (Swiss-style numbers) ---------- */
+/* ---------- Domains: payments and e-commerce (content and styles in domains.ts) ---------- */
+.domains {
+  padding: 40px 0 56px;
+}
+
+/* ---------- Figures: scale of the platforms (company numbers, not personal) ---------- */
 .figures {
   padding: 24px 0 8px;
 }
@@ -78,10 +83,10 @@ h1 {
 
   dt {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
     font-weight: 700;
     line-height: 1;
-    color: var(--accent);
+    color: var(--text);
   }
 
   dd {
@@ -89,6 +94,16 @@ h1 {
     font-size: 0.9rem;
     color: var(--muted);
   }
+}
+
+.source {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
 }
 
 .footnote {
@@ -410,7 +425,8 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .figure:nth-child(3) {
+  // As specific as `.figure + .figure`, so it wins: the third figure starts the second row.
+  .figure + .figure:nth-child(3) {
     padding-left: 0;
     border-left: 0;
   }

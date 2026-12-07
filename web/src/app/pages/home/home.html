@@ -18,14 +18,18 @@
   </div>
 </section>
 
-<section class="figures" aria-label="Scale">
+<section class="section domains" id="domains">
+  <app-domains class="container" />
+</section>
+
+<section class="figures" [attr.aria-label]="t('home.numbersKicker')">
   <div class="container">
     <p class="kicker">{{ t('home.numbersKicker') }}</p>
     <dl class="figure-grid">
       @for (f of p().figures; track f.value) {
         <div class="figure">
           <dt>{{ f.value }}</dt>
-          <dd>{{ f.label }}</dd>
+          <dd>{{ f.label }} <span class="source">{{ f.source }}</span></dd>
         </div>
       }
     </dl>
@@ -45,6 +49,8 @@
     <aside class="notes">
       <p class="notes-title">{{ t('home.notes') }}</p>
       <dl>
+        <div><dt>{{ t('home.experience') }}</dt><dd>{{ p().experienceSummary }}</dd></div>
+        <div><dt>{{ t('home.teams') }}</dt><dd>{{ p().teams }}</dd></div>
         <div><dt>{{ t('home.basedIn') }}</dt><dd>{{ p().location }}</dd></div>
         <div><dt>{{ t('home.languages') }}</dt><dd>{{ p().languages.join(' · ') }}</dd></div>
         <div><dt>{{ t('home.education') }}</dt><dd>{{ p().education }}</dd></div>

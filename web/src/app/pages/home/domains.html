@@ -1,0 +1,64 @@
+<p class="kicker">{{ t('home.domainsKicker') }}</p>
+<h2 class="section-title">{{ t('home.domainsHeading') }}</h2>
+
+<div class="overview">
+  @for (d of domains(); track d.id) {
+    <article class="domain-card">
+      <p class="where">{{ d.where }}</p>
+      <h3>{{ d.name }}</h3>
+      <p class="intro">{{ d.intro }}</p>
+      <p class="chips-row">
+        <span class="chips-label">{{ d.chipsLabel }}</span>
+        @for (chip of d.chips; track chip) {
+          <span class="chip">{{ chip }}</span>
+        }
+      </p>
+      <a class="follow" [routerLink]="i18n.link('/')" [fragment]="d.id">{{ d.follow }}</a>
+    </article>
+  }
+</div>
+
+@for (d of domains(); track d.id) {
+  <div class="flow-block" [id]="d.id">
+    <h3 class="flow-title"><span class="flow-domain">{{ d.name }}</span> {{ d.flowTitle }}</h3>
+
+    <div class="flow-sheet">
+      <app-lifecycle-flow [steps]="stepNames(d.steps)" [exits]="d.exits" [happyLabel]="t('home.flowHappy')"
+        [ariaLabel]="d.flowAria" />
+    </div>
+
+    <ol class="steps">
+      @for (step of d.steps; track step.name) {
+        <li>
+          <span class="step-mark" aria-hidden="true">{{ $index + 1 }}</span>
+          <h4>{{ step.name }}</h4>
+          <p>{{ step.detail }}</p>
+        </li>
+      }
+    </ol>
+    <ul class="exits">
+      @for (exit of d.exits; track exit.name) {
+        <li>
+          <span class="step-mark" aria-hidden="true">{{ marks[exit.mark] }}</span>
+          <h4>{{ exit.name }} <span class="when">{{ exit.when }}</span></h4>
+          <p>{{ exit.detail }}</p>
+        </li>
+      }
+    </ul>
+
+    <h4 class="concerns-title">{{ d.concernsTitle }}</h4>
+    <dl class="concerns">
+      @for (concern of d.concerns; track concern.name) {
+        <div class="concern">
+          <dt><app-star /> {{ concern.name }}</dt>
+          <dd>{{ concern.detail }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+}
+
+<p class="proof">
+  {{ t('home.concernsProof') }}
+  <a [routerLink]="i18n.link('/architecture')">{{ t('home.concernsProofLink') }}</a>
+</p>
